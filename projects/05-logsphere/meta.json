@@ -1,0 +1,25 @@
+{
+  "number": 5,
+  "slug": "logsphere",
+  "title": "LogSphere: Centralized Logging",
+  "track": "core infrastructure",
+  "level": "intermediate",
+  "tech": [
+    "OpenSearch or Elasticsearch",
+    "Fluent Bit",
+    "Logstash optional",
+    "Kibana or OpenSearch Dashboards",
+    "OpenTelemetry Collector",
+    "Docker",
+    "Prometheus",
+    "Grafana",
+    "Loki optional"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

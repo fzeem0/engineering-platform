@@ -1,0 +1,46 @@
+{
+  "project": "microstack",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "microstack.check.01",
+      "description": "Pods ready",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.02",
+      "description": "Service-to-service test",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.03",
+      "description": "Ingress route",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.04",
+      "description": "Probes",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.05",
+      "description": "Limits",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.06",
+      "description": "Rollout",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.07",
+      "description": "Helm install and upgrade",
+      "implemented": false
+    },
+    {
+      "id": "microstack.check.08",
+      "description": "NetworkPolicy tests",
+      "implemented": false
+    }
+  ]
+}

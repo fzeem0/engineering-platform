@@ -1,0 +1,24 @@
+{
+  "number": 10,
+  "slug": "tracepoint",
+  "title": "TracePoint: Full Observability",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "OpenTelemetry SDK and Collector",
+    "Prometheus",
+    "Alertmanager",
+    "Grafana",
+    "Loki",
+    "Tempo or Jaeger",
+    "Node Exporter",
+    "cAdvisor"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

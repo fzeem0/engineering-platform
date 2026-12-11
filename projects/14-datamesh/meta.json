@@ -1,0 +1,25 @@
+{
+  "number": 14,
+  "slug": "datamesh",
+  "title": "DataMesh: Data Infrastructure",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "PostgreSQL",
+    "Kafka",
+    "Debezium",
+    "MinIO",
+    "Airflow",
+    "Spark local mode",
+    "Prometheus",
+    "Grafana",
+    "OpenTelemetry"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

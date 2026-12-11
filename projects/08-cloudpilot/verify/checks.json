@@ -1,0 +1,36 @@
+{
+  "project": "cloudpilot",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "cloudpilot.check.01",
+      "description": "Format, validate, plan",
+      "implemented": false
+    },
+    {
+      "id": "cloudpilot.check.02",
+      "description": "Policy checks",
+      "implemented": false
+    },
+    {
+      "id": "cloudpilot.check.03",
+      "description": "Deployment smoke test",
+      "implemented": false
+    },
+    {
+      "id": "cloudpilot.check.04",
+      "description": "Restricted ingress",
+      "implemented": false
+    },
+    {
+      "id": "cloudpilot.check.05",
+      "description": "Drift detection",
+      "implemented": false
+    },
+    {
+      "id": "cloudpilot.check.06",
+      "description": "Destroy confirmation and resource inventory",
+      "implemented": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "project": "connecthub",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "connecthub.check.01",
+      "description": "WebSocket connect, send, receive",
+      "implemented": false
+    },
+    {
+      "id": "connecthub.check.02",
+      "description": "Reconnect behaviour",
+      "implemented": false
+    },
+    {
+      "id": "connecthub.check.03",
+      "description": "Proxy upgrade headers",
+      "implemented": false
+    },
+    {
+      "id": "connecthub.check.04",
+      "description": "Message persistence",
+      "implemented": false
+    },
+    {
+      "id": "connecthub.check.05",
+      "description": "Connection metrics",
+      "implemented": false
+    },
+    {
+      "id": "connecthub.check.06",
+      "description": "Service health",
+      "implemented": false
+    }
+  ]
+}

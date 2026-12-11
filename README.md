@@ -36,6 +36,15 @@ ssh -N -L 3000:127.0.0.1:3000 -L 8000:127.0.0.1:8000 utm
 | `docker compose down` | Stop the stack, keep data |
 | `docker compose down -v` | Stop the stack and delete the database volume |
 
+## Projects
+
+The 15 projects from the specification live in `projects/`. Each one has its own
+folder with `README.md` (spec), `meta.json`, `starter/` (supplied app),
+`infra/` (your deployment files) and `verify/checks.json` (the acceptance checks).
+See `projects/README.md` for the index.
+
+Your own per-project working folders are in `labs/`, which Git ignores.
+
 ## Services
 
 | Service | Role | Address |

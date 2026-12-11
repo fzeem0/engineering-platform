@@ -1,0 +1,25 @@
+{
+  "number": 11,
+  "slug": "deployflow",
+  "title": "DeployFlow: GitOps Deployment Platform",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "Kubernetes",
+    "Argo CD",
+    "Helm",
+    "Kustomize",
+    "GitHub Actions or Jenkins",
+    "Harbor or local registry",
+    "Trivy",
+    "Cosign"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

@@ -1,0 +1,41 @@
+{
+  "project": "shopgrid",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "shopgrid.check.01",
+      "description": "Checkout and API smoke tests",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.02",
+      "description": "Redis availability",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.03",
+      "description": "Database migration",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.04",
+      "description": "Pipeline passes",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.05",
+      "description": "Image version",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.06",
+      "description": "Rollback",
+      "implemented": false
+    },
+    {
+      "id": "shopgrid.check.07",
+      "description": "Baseline latency and error rate",
+      "implemented": false
+    }
+  ]
+}

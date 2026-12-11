@@ -1,0 +1,36 @@
+{
+  "project": "secretvault",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "secretvault.check.01",
+      "description": "Seeded test secret detected",
+      "implemented": false
+    },
+    {
+      "id": "secretvault.check.02",
+      "description": "Vulnerable test image blocked",
+      "implemented": false
+    },
+    {
+      "id": "secretvault.check.03",
+      "description": "SBOM produced",
+      "implemented": false
+    },
+    {
+      "id": "secretvault.check.04",
+      "description": "Signature verification passes",
+      "implemented": false
+    },
+    {
+      "id": "secretvault.check.05",
+      "description": "Policy denies unsafe manifest",
+      "implemented": false
+    },
+    {
+      "id": "secretvault.check.06",
+      "description": "No secret in logs",
+      "implemented": false
+    }
+  ]
+}

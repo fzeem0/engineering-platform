@@ -1,0 +1,28 @@
+{
+  "number": 13,
+  "slug": "edgenet",
+  "title": "EdgeNet: DNS and Edge Networking",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "BIND9",
+    "CoreDNS",
+    "Unbound",
+    "dnsmasq",
+    "WireGuard",
+    "Envoy or HAProxy",
+    "nftables",
+    "tcpdump",
+    "Wireshark or TShark",
+    "MTR",
+    "OpenSSL",
+    "DNSSEC tooling"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

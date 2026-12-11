@@ -1,0 +1,28 @@
+{
+  "number": 2,
+  "slug": "shopgrid",
+  "title": "ShopGrid: E-commerce Platform",
+  "track": "core infrastructure",
+  "level": "intermediate",
+  "tech": [
+    "Python API",
+    "PostgreSQL",
+    "Redis",
+    "Docker Compose",
+    "Nginx",
+    "HAProxy",
+    "Jenkins",
+    "Git",
+    "pytest",
+    "k6",
+    "Prometheus",
+    "Grafana"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

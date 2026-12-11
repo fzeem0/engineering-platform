@@ -1,0 +1,25 @@
+{
+  "number": 7,
+  "slug": "streamforge",
+  "title": "StreamForge: Distributed Event Processing",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "Kafka in KRaft mode",
+    "Kafka UI optional",
+    "Python producers and consumers",
+    "PostgreSQL",
+    "Redis optional",
+    "Docker or Kubernetes",
+    "Prometheus exporters",
+    "Grafana"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

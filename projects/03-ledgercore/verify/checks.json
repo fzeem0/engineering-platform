@@ -1,0 +1,41 @@
+{
+  "project": "ledgercore",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "ledgercore.check.01",
+      "description": "Transaction consistency tests",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.02",
+      "description": "Role privilege tests",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.03",
+      "description": "Queue processing",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.04",
+      "description": "Backup integrity",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.05",
+      "description": "Restore into a clean database",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.06",
+      "description": "Connection pool behaviour",
+      "implemented": false
+    },
+    {
+      "id": "ledgercore.check.07",
+      "description": "TLS check",
+      "implemented": false
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "number": 3,
+  "slug": "ledgercore",
+  "title": "LedgerCore: Financial Transaction System",
+  "track": "core infrastructure",
+  "level": "intermediate",
+  "tech": [
+    "PostgreSQL",
+    "PgBouncer",
+    "Redis",
+    "RabbitMQ",
+    "TLS",
+    "OpenSSL",
+    "Ansible",
+    "Docker",
+    "pgBackRest",
+    "Prometheus"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

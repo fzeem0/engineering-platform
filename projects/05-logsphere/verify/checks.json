@@ -1,0 +1,41 @@
+{
+  "project": "logsphere",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "logsphere.check.01",
+      "description": "Log ingestion test",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.02",
+      "description": "Searchable event",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.03",
+      "description": "Parsing correctness",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.04",
+      "description": "Retention policy",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.05",
+      "description": "Alert when pipeline is down",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.06",
+      "description": "Redaction test",
+      "implemented": false
+    },
+    {
+      "id": "logsphere.check.07",
+      "description": "Disk usage alert",
+      "implemented": false
+    }
+  ]
+}

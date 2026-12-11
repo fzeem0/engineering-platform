@@ -1,0 +1,29 @@
+{
+  "number": 6,
+  "slug": "microstack",
+  "title": "MicroStack: Kubernetes Microservices",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "Kubernetes (kind or k3d)",
+    "containerd",
+    "Helm",
+    "Kustomize",
+    "Nginx Ingress or Traefik",
+    "CoreDNS",
+    "PostgreSQL",
+    "Redis",
+    "Prometheus",
+    "Grafana",
+    "NetworkPolicy",
+    "Metrics Server"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

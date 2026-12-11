@@ -1,0 +1,36 @@
+{
+  "project": "edgenet",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "edgenet.check.01",
+      "description": "Correct A, AAAA and PTR",
+      "implemented": false
+    },
+    {
+      "id": "edgenet.check.02",
+      "description": "Recursive resolution",
+      "implemented": false
+    },
+    {
+      "id": "edgenet.check.03",
+      "description": "DNSSEC validation",
+      "implemented": false
+    },
+    {
+      "id": "edgenet.check.04",
+      "description": "VPN connectivity",
+      "implemented": false
+    },
+    {
+      "id": "edgenet.check.05",
+      "description": "TLS chain",
+      "implemented": false
+    },
+    {
+      "id": "edgenet.check.06",
+      "description": "Route and firewall tests",
+      "implemented": false
+    }
+  ]
+}

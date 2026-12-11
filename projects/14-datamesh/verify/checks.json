@@ -1,0 +1,41 @@
+{
+  "project": "datamesh",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "datamesh.check.01",
+      "description": "Pipeline completes",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.02",
+      "description": "CDC event arrives",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.03",
+      "description": "Schema check",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.04",
+      "description": "Idempotent replay",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.05",
+      "description": "Data-quality rule catches a bad fixture",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.06",
+      "description": "Failed job alert",
+      "implemented": false
+    },
+    {
+      "id": "datamesh.check.07",
+      "description": "Object restore test",
+      "implemented": false
+    }
+  ]
+}

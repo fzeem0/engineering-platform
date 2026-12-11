@@ -1,0 +1,36 @@
+{
+  "project": "deployflow",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "deployflow.check.01",
+      "description": "Pipeline succeeds",
+      "implemented": false
+    },
+    {
+      "id": "deployflow.check.02",
+      "description": "Image pushed",
+      "implemented": false
+    },
+    {
+      "id": "deployflow.check.03",
+      "description": "Argo sync healthy",
+      "implemented": false
+    },
+    {
+      "id": "deployflow.check.04",
+      "description": "Desired and live state match",
+      "implemented": false
+    },
+    {
+      "id": "deployflow.check.05",
+      "description": "Rollback restores previous version",
+      "implemented": false
+    },
+    {
+      "id": "deployflow.check.06",
+      "description": "Drift is reconciled",
+      "implemented": false
+    }
+  ]
+}

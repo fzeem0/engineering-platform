@@ -1,0 +1,36 @@
+{
+  "project": "streamforge",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "streamforge.check.01",
+      "description": "Publish and consume test",
+      "implemented": false
+    },
+    {
+      "id": "streamforge.check.02",
+      "description": "Consumer group lag",
+      "implemented": false
+    },
+    {
+      "id": "streamforge.check.03",
+      "description": "Restart durability",
+      "implemented": false
+    },
+    {
+      "id": "streamforge.check.04",
+      "description": "Retention behaviour",
+      "implemented": false
+    },
+    {
+      "id": "streamforge.check.05",
+      "description": "Duplicate and idempotency test",
+      "implemented": false
+    },
+    {
+      "id": "streamforge.check.06",
+      "description": "Alert when lag exceeds threshold",
+      "implemented": false
+    }
+  ]
+}

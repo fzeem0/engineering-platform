@@ -1,0 +1,32 @@
+{
+  "number": 1,
+  "slug": "hotelops",
+  "title": "HotelOps: Hotel Management Infrastructure",
+  "track": "core",
+  "level": "foundation",
+  "tech": [
+    "Python/Flask",
+    "Gunicorn",
+    "PostgreSQL",
+    "Docker",
+    "Docker Compose",
+    "Nginx",
+    "Linux",
+    "Git",
+    "Ansible",
+    "DNS",
+    "IPv4/IPv6",
+    "TLS",
+    "Prometheus",
+    "Grafana",
+    "Node Exporter",
+    "pytest"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "available"
+}

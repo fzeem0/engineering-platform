@@ -1,0 +1,26 @@
+{
+  "number": 4,
+  "slug": "connecthub",
+  "title": "ConnectHub: Real-time Communication",
+  "track": "core infrastructure",
+  "level": "intermediate",
+  "tech": [
+    "WebSockets",
+    "Python or Node service",
+    "Redis",
+    "PostgreSQL",
+    "Nginx",
+    "HAProxy",
+    "Docker",
+    "Prometheus",
+    "Grafana",
+    "Toxiproxy"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

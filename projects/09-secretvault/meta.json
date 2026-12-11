@@ -1,0 +1,28 @@
+{
+  "number": 9,
+  "slug": "secretvault",
+  "title": "SecretVault: Secure Delivery Pipeline",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "OpenBao or Vault",
+    "SOPS",
+    "Gitleaks",
+    "Trivy",
+    "Semgrep CE",
+    "Cosign",
+    "Syft",
+    "Grype",
+    "Falco",
+    "OPA or Conftest",
+    "Docker or Kubernetes"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

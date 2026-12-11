@@ -1,0 +1,26 @@
+{
+  "number": 12,
+  "slug": "highavail",
+  "title": "HighAvail: High Availability",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "HAProxy",
+    "Keepalived",
+    "PostgreSQL streaming replication",
+    "PgBouncer",
+    "Redis Sentinel",
+    "WireGuard",
+    "Ansible",
+    "Prometheus",
+    "Grafana"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

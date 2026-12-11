@@ -1,0 +1,36 @@
+{
+  "project": "tracepoint",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "tracepoint.check.01",
+      "description": "Trace spans visible",
+      "implemented": false
+    },
+    {
+      "id": "tracepoint.check.02",
+      "description": "Trace and log correlation",
+      "implemented": false
+    },
+    {
+      "id": "tracepoint.check.03",
+      "description": "Metrics scraped",
+      "implemented": false
+    },
+    {
+      "id": "tracepoint.check.04",
+      "description": "Alert fires and resolves",
+      "implemented": false
+    },
+    {
+      "id": "tracepoint.check.05",
+      "description": "Dashboard documents the SLO",
+      "implemented": false
+    },
+    {
+      "id": "tracepoint.check.06",
+      "description": "Missing telemetry detected",
+      "implemented": false
+    }
+  ]
+}

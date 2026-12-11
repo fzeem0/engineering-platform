@@ -1,0 +1,23 @@
+{
+  "number": 8,
+  "slug": "cloudpilot",
+  "title": "CloudPilot: Cloud Infrastructure as Code",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "OpenTofu (preferred) or Terraform",
+    "Ansible",
+    "cloud-init",
+    "Packer optional",
+    "S3-compatible state storage",
+    "IAM, VPC, security groups",
+    "LocalStack optional"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

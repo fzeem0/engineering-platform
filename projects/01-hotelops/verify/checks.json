@@ -1,0 +1,51 @@
+{
+  "project": "hotelops",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "hotelops.check.01",
+      "description": "App health endpoint",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.02",
+      "description": "Nginx upstream response",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.03",
+      "description": "Database connectivity",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.04",
+      "description": "Persistent data after restart",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.05",
+      "description": "TLS chain and expiry",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.06",
+      "description": "Backup restore",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.07",
+      "description": "Ansible idempotence",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.08",
+      "description": "Prometheus target up",
+      "implemented": false
+    },
+    {
+      "id": "hotelops.check.09",
+      "description": "Grafana dashboard",
+      "implemented": false
+    }
+  ]
+}

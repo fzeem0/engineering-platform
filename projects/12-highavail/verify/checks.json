@@ -1,0 +1,36 @@
+{
+  "project": "highavail",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "highavail.check.01",
+      "description": "Health-based routing",
+      "implemented": false
+    },
+    {
+      "id": "highavail.check.02",
+      "description": "Failover observed",
+      "implemented": false
+    },
+    {
+      "id": "highavail.check.03",
+      "description": "Replication lag measured",
+      "implemented": false
+    },
+    {
+      "id": "highavail.check.04",
+      "description": "Data consistency checks",
+      "implemented": false
+    },
+    {
+      "id": "highavail.check.05",
+      "description": "Failback documented",
+      "implemented": false
+    },
+    {
+      "id": "highavail.check.06",
+      "description": "No unsupported split-brain claims",
+      "implemented": false
+    }
+  ]
+}

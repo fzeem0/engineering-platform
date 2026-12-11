@@ -1,0 +1,27 @@
+{
+  "number": 15,
+  "slug": "omnicloud",
+  "title": "OmniCloud: Multi-Cloud Production Platform",
+  "track": "advanced",
+  "level": "advanced",
+  "tech": [
+    "AWS and Azure optional",
+    "Kubernetes",
+    "OpenTofu or Terraform",
+    "Crossplane",
+    "Istio",
+    "Vault or OpenBao",
+    "Argo CD",
+    "OpenTelemetry",
+    "ExternalDNS",
+    "cert-manager"
+  ],
+  "target": [
+    "local VM",
+    "Docker Compose",
+    "Kubernetes"
+  ],
+  "verifier_version": "0.1.0",
+  "status": "spec-ready",
+  "starter": "planned"
+}

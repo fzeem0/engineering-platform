@@ -1,0 +1,41 @@
+{
+  "project": "omnicloud",
+  "verifier_version": "0.1.0",
+  "checks": [
+    {
+      "id": "omnicloud.check.01",
+      "description": "Provider-neutral module tests",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.02",
+      "description": "Cluster health",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.03",
+      "description": "GitOps sync",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.04",
+      "description": "Mesh mTLS",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.05",
+      "description": "Trace flow",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.06",
+      "description": "Secret rotation test",
+      "implemented": false
+    },
+    {
+      "id": "omnicloud.check.07",
+      "description": "Resource inventory and cleanup",
+      "implemented": false
+    }
+  ]
+}
