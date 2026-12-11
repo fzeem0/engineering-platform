@@ -1,19 +1,10 @@
 # Engineering Platform
 
 Local build of the DevOps engineering assessment platform described in
-`DevOps_Engineering_Platform_Master_Specification`. This repository currently
-covers Phase 0 and Phase 1: repository skeleton, FastAPI API with health and
-readiness endpoints, PostgreSQL, Alembic migrations, repeatable seed data and
-Docker Compose.
+`DevOps_Engineering_Platform_Master_Specification`. Free and open-source only.
+No paid service is needed.
 
-Free and open-source only. No paid service is needed.
-
-## Requirements
-
-- Linux host or VM with Docker Engine (tested on Ubuntu 24.04, Docker 29)
-- Docker Compose v2.20 or newer (`docker compose`, not `docker-compose`)
-- `curl` and `openssl`
-- About 1 GB RAM and 2 GB disk for the MVP stack
+Status: Phase 0, Phase 1 and Phase 2 (first vertical slice) are done.
 
 ## One command start
 
@@ -21,57 +12,91 @@ Free and open-source only. No paid service is needed.
 ./scripts/up.sh
 ```
 
-This script creates `.env` with a random database password, builds the image,
-starts the stack and waits until `/health` and `/ready` both return HTTP 200.
+It creates `.env` with a random database password, builds the images, starts
+the stack and waits until the API and the web UI both answer with HTTP 200.
+
+Then open http://127.0.0.1:3000 and register an account.
+
+From your Mac, forward the ports first:
+
+```bash
+ssh -N -L 3000:127.0.0.1:3000 -L 8000:127.0.0.1:8000 utm
+```
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `./scripts/up.sh` | Build, start and wait for health |
-| `./scripts/check.sh` | Probe `/health` and `/ready` once |
-| `./scripts/test.sh` | Run pytest inside the image |
+| `./scripts/check.sh` | Probe API health, API readiness and web UI once |
+| `./scripts/test.sh` | Run pytest inside the API image |
 | `./scripts/lint.sh` | Run Ruff check and format check |
 | `docker compose ps` | Show service state |
 | `docker compose logs -f api` | Follow API logs (JSON) |
 | `docker compose down` | Stop the stack, keep data |
 | `docker compose down -v` | Stop the stack and delete the database volume |
 
-## Endpoints
-
-- `GET /health` liveness, does not touch the database
-- `GET /ready` readiness, runs `select 1` against PostgreSQL
-- `GET /docs` OpenAPI documentation
-
 ## Services
 
-| Service | Role |
-|---|---|
-| `db` | PostgreSQL 16, data on the `pgdata` volume, not published to the host |
-| `migrate` | Runs `alembic upgrade head` once |
-| `seed` | Inserts the HotelOps project and version 1.0.0 once, idempotent |
-| `api` | FastAPI on 127.0.0.1:8000, runs as a non-root user |
+| Service | Role | Address |
+|---|---|---|
+| `db` | PostgreSQL 16, data on the `pgdata` volume | internal only |
+| `migrate` | Runs `alembic upgrade head` once | - |
+| `seed` | Inserts HotelOps 1.0.0 once, idempotent | - |
+| `api` | FastAPI, non-root user | 127.0.0.1:8000 |
+| `web` | Next.js UI, non-root user | 127.0.0.1:3000 |
 
 The database port is not published because a system PostgreSQL already uses
-5432 on this host. Use `docker compose exec db psql` instead.
+5432 on this host. Use `docker compose exec db psql -U platform` instead.
 
-## Secrets
+## API
 
-`.env` holds the database password and is ignored by Git. Only `.env.example`
-with placeholders is committed.
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/health` | no | Liveness, no database access |
+| GET | `/ready` | no | Readiness, runs `select 1` |
+| POST | `/auth/register` | no | Create account, starts a session |
+| POST | `/auth/login` | no | Start a session |
+| POST | `/auth/logout` | yes | Delete the session and clear the cookie |
+| GET | `/auth/me` | yes | Current user |
+| GET | `/projects` | no | Published catalog |
+| GET | `/projects/{slug}` | no | Project detail and pinned version |
+| POST | `/projects/{slug}/attempts` | yes | Start an attempt, idempotent |
+| GET | `/attempts` | yes | My attempts |
+
+OpenAPI documentation: http://127.0.0.1:8000/docs
+
+The web app calls the API through a same-origin proxy (`/api/*`), so the
+session cookie stays HttpOnly and SameSite=Lax.
+
+## Auth model
+
+- Passwords hashed with Argon2id (`argon2-cffi`), 10 character minimum.
+- Sessions: random 32 byte token, only its SHA-256 hash is stored in the
+  `sessions` table, 12 hour expiry, HttpOnly cookie.
+- Roles: `learner` by default. No admin UI yet.
 
 ## Layout
 
 ```
-apps/api/            FastAPI application, migrations and tests
+apps/api/            FastAPI app, Alembic migrations, pytest
+apps/web/            Next.js app (App Router, TypeScript)
 docs/architecture/   ADRs
 scripts/             Local commands
 docker-compose.yml   Local stack
 ```
 
+## Data
+
+Tables: `projects`, `project_versions`, `users`, `sessions`,
+`project_attempts`. Seeded catalog: HotelOps 1.0.0.
+
 ## Known limits of this phase
 
-- No web UI yet (Phase 2).
-- No authentication yet (Phase 2).
-- API and test dependencies share one requirements file; split them when the
-  dependency count grows.
+- No CSRF token yet. Cookie is SameSite=Lax, which blocks cross-site POST from
+  a browser form, but a token must be added before any non-local deployment.
+- No login rate limiting.
+- Cookie is not `Secure` because the local stack is plain HTTP.
+- No milestone or evidence tables yet (Phase 3 and 4).
+- API and test dependencies share one requirements file.
+- No email verification, no password reset.

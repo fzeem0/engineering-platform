@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from app import __version__
 from app.config import settings
 from app.logging import configure_logging
-from app.routes import health
+from app.routes import attempts, auth, health, projects
 
 configure_logging(settings.log_level)
 log = logging.getLogger("api")
@@ -22,3 +22,6 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan)
 app.include_router(health.router)
+app.include_router(auth.router)
+app.include_router(projects.router)
+app.include_router(attempts.router)

@@ -1,0 +1,97 @@
+:root {
+  --bg: #0b0f14;
+  --panel: #131a22;
+  --line: #22303d;
+  --text: #e6edf3;
+  --muted: #93a4b3;
+  --accent: #3fb950;
+  --warn: #d29922;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+header nav { display: flex; gap: 16px; align-items: center; }
+
+main { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+
+h1 { font-size: 1.7rem; margin: 0 0 6px; }
+h2 { font-size: 1.15rem; margin: 0 0 8px; }
+
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-right: 6px;
+  color: var(--muted);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+
+button, .button {
+  background: var(--accent);
+  color: #06210c;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+button:disabled { opacity: 0.6; cursor: default; }
+
+form { display: grid; gap: 12px; max-width: 380px; }
+
+label { font-size: 0.85rem; color: var(--muted); }
+
+input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #0d141b;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.error { color: #f85149; font-size: 0.88rem; }
+.ok { color: var(--accent); font-size: 0.88rem; }
+pre { background: #0d141b; border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
