@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -80,3 +80,19 @@ class ProjectAttempt(Base):
 
     user: Mapped[User] = relationship(back_populates="attempts")
     project_version: Mapped[ProjectVersion] = relationship()
+
+
+class ProjectCheck(Base):
+    """A deterministic acceptance check that belongs to a project version."""
+
+    __tablename__ = "project_checks"
+    __table_args__ = (UniqueConstraint("project_version_id", "check_id", name="uq_version_check"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    project_version_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("project_versions.id"), nullable=False
+    )
+    check_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="")
+    implemented: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

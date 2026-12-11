@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.db import Base, get_db
 from app.main import app
-from app.models import Project, ProjectVersion
+from app.models import Project, ProjectCheck, ProjectVersion
 
 
 @pytest.fixture()
@@ -32,13 +32,21 @@ def client(tmp_path) -> Iterator[TestClient]:
         )
         db.add(project)
         db.flush()
+        version = ProjectVersion(
+            project_id=project.id,
+            version="1.0.0",
+            spec="Deploy the supplied Flask application on a Linux VM.",
+            prerequisites="Linux, SSH, Git, Docker Compose.",
+            verifier_version="0.1.0",
+        )
+        db.add(version)
+        db.flush()
         db.add(
-            ProjectVersion(
-                project_id=project.id,
-                version="1.0.0",
-                spec="Deploy the supplied Flask application on a Linux VM.",
-                prerequisites="Linux, SSH, Git, Docker Compose.",
-                verifier_version="0.1.0",
+            ProjectCheck(
+                project_version_id=version.id,
+                check_id="hotelops.check.01",
+                description="App health endpoint",
+                implemented=False,
             )
         )
         db.commit()

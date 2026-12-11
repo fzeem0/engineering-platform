@@ -45,3 +45,9 @@ class AttemptOut(BaseModel):
     started_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class CheckOut(BaseModel):
+    id: str
+    description: str
+    implemented: bool

@@ -16,6 +16,8 @@ export type ProjectDetail = Project & {
   verifier_version: string;
 };
 
+export type Check = { id: string; description: string; implemented: boolean };
+
 export type Attempt = {
   id: string;
   project: string;
@@ -34,10 +36,18 @@ async function cookieHeader(): Promise<Record<string, string>> {
 }
 
 export async function apiGet<T>(path: string): Promise<{ status: number; data: T | null }> {
-  const response = await fetch(`${API_URL}${path}`, {
-    headers: await cookieHeader(),
-    cache: "no-store",
-  });
-  if (!response.ok) return { status: response.status, data: null };
-  return { status: response.status, data: (await response.json()) as T };
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      headers: await cookieHeader(),
+      cache: "no-store",
+    });
+    if (!response.ok) return { status: response.status, data: null };
+    return { status: response.status, data: (await response.json()) as T };
+  } catch {
+    return { status: 0, data: null };
+  }
+}
+
+export function levelLabel(level: string): string {
+  return level.charAt(0).toUpperCase() + level.slice(1);
 }

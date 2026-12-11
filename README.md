@@ -85,6 +85,21 @@ session cookie stays HttpOnly and SameSite=Lax.
   `sessions` table, 12 hour expiry, HttpOnly cookie.
 - Roles: `learner` by default. No admin UI yet.
 
+## Web pages
+
+| Path | Purpose |
+|---|---|
+| `/` | landing: what the platform is, how it works, principles |
+| `/projects` | catalog with search and level filter |
+| `/projects/{slug}` | brief, prerequisites, milestones, acceptance checks, incident lab, evidence, attempt |
+| `/docs` | how verification works, evidence rules, safety rules, API table |
+| `/portfolio` | verified vs self-reported, attempts, export status |
+| `/login`, `/register` | account screens |
+| `/dashboard` | attempts table |
+
+Sections that are not built yet say so in the page. The check list is real: it is
+seeded from `projects/*/verify/checks.json`.
+
 ## Layout
 
 ```

@@ -2,8 +2,8 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy import select
 
 from app.deps import CurrentUser, Db
-from app.models import Project, ProjectAttempt, ProjectVersion
-from app.schemas import ProjectDetailOut, ProjectOut
+from app.models import Project, ProjectAttempt, ProjectCheck, ProjectVersion
+from app.schemas import CheckOut, ProjectDetailOut, ProjectOut
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
@@ -80,3 +80,24 @@ def start_attempt(slug: str, db: Db, user: CurrentUser) -> dict:
     db.commit()
     db.refresh(attempt)
     return {"attempt_id": str(attempt.id), "state": attempt.state, "created": True}
+
+
+@router.get("/{slug}/checks", response_model=list[CheckOut])
+def project_checks(slug: str, db: Db) -> list[CheckOut]:
+    """Acceptance checks for the latest version of a project."""
+    project = db.scalar(select(Project).where(Project.slug == slug))
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+    version = _latest_version(db, project)
+    if version is None:
+        raise HTTPException(status_code=409, detail="Project has no published version")
+
+    rows = db.scalars(
+        select(ProjectCheck)
+        .where(ProjectCheck.project_version_id == version.id)
+        .order_by(ProjectCheck.check_id)
+    ).all()
+    return [
+        CheckOut(id=row.check_id, description=row.description, implemented=row.implemented)
+        for row in rows
+    ]
