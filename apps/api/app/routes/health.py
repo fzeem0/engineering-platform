@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, Response
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -7,6 +9,8 @@ from app.config import settings
 from app.db import get_db
 
 router = APIRouter(tags=["health"])
+
+DbSession = Annotated[Session, Depends(get_db)]
 
 
 @router.get("/health")
@@ -21,7 +25,7 @@ def health() -> dict[str, str]:
 
 
 @router.get("/ready")
-def ready(response: Response, db: Session = Depends(get_db)) -> dict[str, str]:
+def ready(response: Response, db: DbSession) -> dict[str, str]:
     """Readiness. Proves the API can reach the database."""
     try:
         db.execute(text("select 1"))

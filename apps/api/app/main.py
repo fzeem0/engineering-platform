@@ -1,4 +1,6 @@
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
@@ -10,10 +12,13 @@ from app.routes import health
 configure_logging(settings.log_level)
 log = logging.getLogger("api")
 
-app = FastAPI(title=settings.app_name, version=__version__)
-app.include_router(health.router)
 
-
-@app.on_event("startup")
-def on_startup() -> None:
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     log.info("api started", extra={"version": __version__, "environment": settings.environment})
+    yield
+    log.info("api stopped")
+
+
+app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan)
+app.include_router(health.router)
