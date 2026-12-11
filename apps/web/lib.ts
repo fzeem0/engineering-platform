@@ -51,3 +51,26 @@ export async function apiGet<T>(path: string): Promise<{ status: number; data: T
 export function levelLabel(level: string): string {
   return level.charAt(0).toUpperCase() + level.slice(1);
 }
+
+export type CheckRun = {
+  check_id: string;
+  status: string;
+  detail: string;
+  duration_ms: number;
+};
+
+export type VerifyResult = {
+  batch_id: string;
+  target_url: string;
+  ran_at: string;
+  results: CheckRun[];
+};
+
+export type EvidenceItem = {
+  id: string;
+  title: string;
+  kind: string;
+  sha256: string;
+  size: number;
+  created_at: string;
+};

@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { apiGet, type Check, type ProjectDetail } from "../../../lib";
+import {
+  apiGet,
+  type Check,
+  type EvidenceItem,
+  type ProjectDetail,
+  type VerifyResult,
+} from "../../../lib";
+import EvidencePanel from "./evidence-panel";
 import StartAttempt from "./start-attempt";
+import VerifyPanel from "./verify-panel";
 
 const MILESTONES = [
   { title: "Environment ready", body: "Host prepared, access hardened, tool versions pinned." },
@@ -20,6 +28,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   }
   const { data: checks } = await apiGet<Check[]>(`/projects/${slug}/checks`);
   const rows = checks ?? [];
+  const { data: lastRun } = await apiGet<VerifyResult | null>(`/projects/${slug}/results`);
+  const { data: evidence } = await apiGet<EvidenceItem[]>(`/projects/${slug}/evidence`);
+  const stored = evidence ?? [];
+  const statusById = new Map((lastRun?.results ?? []).map((run) => [run.check_id, run]));
 
   return (
     <>
@@ -77,6 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="card-top">
               <h2>Acceptance checks</h2>
               <span className="tag">{rows.length} checks</span>
+              <span className="tag">{rows.filter((row) => row.implemented).length} runnable</span>
             </div>
             {rows.length === 0 ? (
               <p className="muted">No checks registered for this project yet.</p>
@@ -97,19 +110,33 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       </td>
                       <td>{check.description}</td>
                       <td>
-                        <span className="badge badge-idle">
-                          {check.implemented ? "Runnable" : "Not run"}
-                        </span>
+                        {statusById.has(check.id) ? (
+                          <span className={`badge badge-${statusById.get(check.id)?.status}`}>
+                            {statusById.get(check.id)?.status}
+                          </span>
+                        ) : (
+                          <span className="badge badge-idle">
+                            {check.implemented ? "Runnable" : "No definition"}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             )}
-            <p className="muted small">
-              Checks are code, not prompts. The verifier engine is not built yet, so every status
-              is honest: nothing has been run.
-            </p>
+            <h3>Run the checks</h3>
+            <VerifyPanel slug={project.slug} />
+            {lastRun ? (
+              <p className="muted small">
+                Last run {new Date(lastRun.ran_at).toLocaleString()} against{" "}
+                <code>{lastRun.target_url}</code>. Statuses above come from that run.
+              </p>
+            ) : (
+              <p className="muted small">
+                No run stored yet. Statuses above are the check definitions, not results.
+              </p>
+            )}
           </section>
 
           <section className="card">
@@ -126,12 +153,38 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <section className="card">
             <div className="card-top">
               <h2>Evidence</h2>
-              <span className="tag">not stored yet</span>
+              <span className="tag">{stored.length} stored</span>
             </div>
-            <p className="muted">
-              Deployment URLs, check output, logs, screenshots and your own notes will be stored
-              here with visibility controls and secret redaction.
-            </p>
+            {stored.length === 0 ? (
+              <p className="muted">
+                No evidence yet. Store check output, logs and your own notes to prove what you did.
+              </p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Kind</th>
+                    <th>sha256</th>
+                    <th>Stored</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {stored.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.title}</td>
+                      <td>{item.kind}</td>
+                      <td>
+                        <code>{item.sha256.slice(0, 12)}...</code>
+                      </td>
+                      <td>{new Date(item.created_at).toLocaleString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <h3>Add evidence</h3>
+            <EvidencePanel slug={project.slug} />
           </section>
         </div>
 

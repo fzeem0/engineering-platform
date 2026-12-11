@@ -9,13 +9,13 @@ def test_checks_endpoint_lists_acceptance_checks(client: TestClient) -> None:
     response = client.get("/projects/hotelops/checks")
     assert response.status_code == 200
     rows = response.json()
-    assert rows == [
-        {
-            "id": "hotelops.check.01",
-            "description": "App health endpoint",
-            "implemented": False,
-        }
+    assert [row["id"] for row in rows] == [
+        "hotelops.check.01",
+        "hotelops.check.02",
+        "hotelops.check.03",
     ]
+    assert rows[0]["implemented"] is True
+    assert rows[2]["implemented"] is False
 
 
 def test_checks_endpoint_404_for_unknown_project(client: TestClient) -> None:

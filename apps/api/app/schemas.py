@@ -51,3 +51,47 @@ class CheckOut(BaseModel):
     id: str
     description: str
     implemented: bool
+
+
+class VerifyRequest(BaseModel):
+    target_url: str = Field(min_length=8, max_length=500)
+
+
+class CheckRunOut(BaseModel):
+    check_id: str
+    status: str
+    detail: str
+    duration_ms: int
+
+
+class VerifyOut(BaseModel):
+    attempt_id: UUID
+    state: str
+    batch_id: UUID
+    target_url: str
+    passed: int
+    failed: int
+    skipped: int
+    results: list[CheckRunOut]
+
+
+class ResultsOut(BaseModel):
+    batch_id: UUID
+    target_url: str
+    ran_at: datetime
+    results: list[CheckRunOut]
+
+
+class EvidenceCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    kind: str = "note"
+    content: str = Field(min_length=1, max_length=200_000)
+
+
+class EvidenceOut(BaseModel):
+    id: UUID
+    title: str
+    kind: str
+    sha256: str
+    size: int
+    created_at: datetime

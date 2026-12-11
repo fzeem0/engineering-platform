@@ -85,6 +85,25 @@ session cookie stays HttpOnly and SameSite=Lax.
   `sessions` table, 12 hour expiry, HttpOnly cookie.
 - Roles: `learner` by default. No admin UI yet.
 
+## Verification and evidence
+
+`POST /projects/{slug}/verify` with `{"target_url": "http://host.docker.internal:8081"}`
+runs every check that has a runnable definition and stores one `check_runs` row per
+check. Checks are declarative HTTP probes in `projects/*/verify/checks.json`:
+
+```json
+{"kind": "http", "request": {"path": "/health", "expect_status": 200, "expect_body_contains": "ok"}}
+```
+
+Supported predicates: `expect_status`, `expect_body_contains`, `expect_header` (regex).
+Only `http` and `https` targets are allowed; cloud metadata addresses are blocked, and
+the verifier never runs shell commands from a check file. Checks without a definition
+are reported as `skipped`, never as a pass.
+
+`POST /projects/{slug}/evidence` stores text proof (`note`, `output`, `log`, `link`).
+Passwords, tokens, access keys and private keys are redacted first, and a SHA-256 hash
+of the stored text is kept. `GET` on the same path lists the items.
+
 ## Web pages
 
 | Path | Purpose |

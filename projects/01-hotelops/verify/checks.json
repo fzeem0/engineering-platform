@@ -5,17 +5,43 @@
     {
       "id": "hotelops.check.01",
       "description": "App health endpoint",
-      "implemented": false
+      "implemented": true,
+      "spec": {
+        "kind": "http",
+        "request": {
+          "path": "/health",
+          "expect_status": 200,
+          "expect_body_contains": "ok"
+        }
+      }
     },
     {
       "id": "hotelops.check.02",
       "description": "Nginx upstream response",
-      "implemented": false
+      "implemented": true,
+      "spec": {
+        "kind": "http",
+        "request": {
+          "path": "/",
+          "expect_status": 200,
+          "expect_header": {
+            "server": "nginx"
+          }
+        }
+      }
     },
     {
       "id": "hotelops.check.03",
       "description": "Database connectivity",
-      "implemented": false
+      "implemented": true,
+      "spec": {
+        "kind": "http",
+        "request": {
+          "path": "/ready",
+          "expect_status": 200,
+          "expect_body_contains": "database"
+        }
+      }
     },
     {
       "id": "hotelops.check.04",

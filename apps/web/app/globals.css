@@ -311,3 +311,70 @@ pre {
   .site-nav-account { margin-left: 0; }
   main { padding: 24px 16px 56px; }
 }
+
+.badge-pass {
+  background: rgba(46, 160, 67, 0.18);
+  color: #6ee7a0;
+  border-color: rgba(46, 160, 67, 0.45);
+}
+.badge-fail {
+  background: rgba(248, 81, 73, 0.18);
+  color: #ff9d9d;
+  border-color: rgba(248, 81, 73, 0.45);
+}
+.badge-error {
+  background: rgba(248, 148, 73, 0.18);
+  color: #ffc08a;
+  border-color: rgba(248, 148, 73, 0.45);
+}
+.badge-skipped {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.verify-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 13px;
+  color: #9fb2c6;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #0e1620;
+  color: inherit;
+  font: inherit;
+}
+
+.run-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.run-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}

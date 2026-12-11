@@ -121,8 +121,13 @@ def upsert_project(db, data: dict) -> None:
                     check_id=check_id,
                     description=check.get("description", ""),
                     implemented=bool(check.get("implemented", False)),
+                    spec=check.get("spec"),
                 )
             )
+        else:
+            row.description = check.get("description", "")
+            row.implemented = bool(check.get("implemented", False))
+            row.spec = check.get("spec")
 
 
 def seed() -> None:

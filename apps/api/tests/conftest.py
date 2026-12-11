@@ -46,6 +46,38 @@ def client(tmp_path) -> Iterator[TestClient]:
                 project_version_id=version.id,
                 check_id="hotelops.check.01",
                 description="App health endpoint",
+                implemented=True,
+                spec={
+                    "kind": "http",
+                    "request": {
+                        "path": "/health",
+                        "expect_status": 200,
+                        "expect_body_contains": "ok",
+                    },
+                },
+            )
+        )
+        db.add(
+            ProjectCheck(
+                project_version_id=version.id,
+                check_id="hotelops.check.02",
+                description="Nginx upstream response",
+                implemented=True,
+                spec={
+                    "kind": "http",
+                    "request": {
+                        "path": "/",
+                        "expect_status": 200,
+                        "expect_header": {"server": "nginx"},
+                    },
+                },
+            )
+        )
+        db.add(
+            ProjectCheck(
+                project_version_id=version.id,
+                check_id="hotelops.check.03",
+                description="Backup restore",
                 implemented=False,
             )
         )
